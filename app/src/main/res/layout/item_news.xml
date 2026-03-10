@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- News Image -->
+    <ImageView
+        android:id="@+id/ivNewsImage"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/news_image"
+        android:layout_marginBottom="8dp" />
+
+    <!-- News Title -->
+    <TextView
+        android:id="@+id/newsTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Title"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:ellipsize="end"
+        android:maxLines="2" />
+
+    <!-- News Description -->
+    <TextView
+        android:id="@+id/newsDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Description"
+        android:textSize="14sp"
+        android:ellipsize="end"
+        android:maxLines="3"
+        android:layout_marginTop="4dp" />
+
+    <!-- News Source -->
+    <TextView
+        android:id="@+id/newsSource"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Source"
+        android:textSize="12sp"
+        android:layout_marginTop="4dp" />
+
+    <!-- News Date -->
+    <TextView
+        android:id="@+id/newsDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date"
+        android:textSize="12sp"
+        android:layout_marginTop="2dp" />
+
+    <!-- Controller Comment Section -->
+    <TextView
+        android:id="@+id/controllerComment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Controller Comment"
+        android:textSize="16sp"
+        android:textStyle="italic"
+        android:textColor="@android:color/black"
+        android:padding="6dp"
+        android:background="@android:color/darker_gray"
+        android:visibility="gone"
+        android:layout_marginTop="6dp"/>
+
+    <!-- Action Buttons: Like / Reply / Emoji -->
+    <LinearLayout
+        android:id="@+id/actionButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp"
+        android:gravity="start"
+        android:weightSum="3">
+
+        <TextView
+            android:id="@+id/btnLike"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Like 👍"
+            android:padding="6dp"
+            android:gravity="center"
+            android:textColor="@color/purple_700"
+            android:textSize="14sp"
+            android:background="?attr/selectableItemBackground"/>
+
+        <TextView
+            android:id="@+id/btnReply"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Reply 💬"
+            android:padding="6dp"
+            android:gravity="center"
+            android:textColor="@color/purple_700"
+            android:textSize="14sp"
+            android:background="?attr/selectableItemBackground"/>
+
+        <TextView
+            android:id="@+id/btnEmoji"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Emoji 😎"
+            android:padding="6dp"
+            android:gravity="center"
+            android:textColor="@color/purple_700"
+            android:textSize="14sp"
+            android:background="?attr/selectableItemBackground"/>
+    </LinearLayout>
+
+    <!-- Replies Container -->
+    <LinearLayout
+        android:id="@+id/repliesContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp"/>
+
+</LinearLayout>

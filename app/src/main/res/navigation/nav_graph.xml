@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/newsFeedFragment">
+
+    <!-- News Feed Fragment -->
+    <fragment
+        android:id="@+id/newsFeedFragment"
+        android:name="com.comacomltd.laughatthenews.ui.view.NewsFeedFragment"
+        android:label="News Feed" />
+
+    <!-- Replies Fragment -->
+    <fragment
+        android:id="@+id/repliesFragment"
+        android:name="com.comacomltd.laughatthenews.ui.view.RepliesFragment"
+        android:label="Replies" />
+
+    <!-- Controller Comments Fragment -->
+    <fragment
+        android:id="@+id/controllerCommentsFragment"
+        android:name="com.comacomltd.laughatthenews.ui.view.ControllerCommentsFragment"
+        android:label="Controller Comments" />
+
+    <!-- Sign Up Fragment -->
+    <fragment
+        android:id="@+id/signUpFragment"
+        android:name="com.comacomltd.laughatthenews.ui.view.SignUpFragment"
+        android:label="Sign Up" />
+
+    <!-- Sign In Fragment -->
+    <fragment
+        android:id="@+id/signInFragment"
+        android:name="com.comacomltd.laughatthenews.ui.view.SignInFragment"
+        android:label="Sign In" />
+
+    <!-- Profile Fragment -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.comacomltd.laughatthenews.ui.view.ProfileFragment"
+        android:label="Profile" />
+
+</navigation>

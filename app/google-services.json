@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "662778946016",
+    "project_id": "laughatthenews-f7d23",
+    "storage_bucket": "laughatthenews-f7d23.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:662778946016:android:82a82fa74c9f44abbc0b85",
+        "android_client_info": {
+          "package_name": "com.comacomltd.laughatthenews"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvAoESBu_jF4JzP6hRYY2fULz7di5iGbk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
