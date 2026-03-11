@@ -26,7 +26,7 @@ class ReplyDialog(
             val text = binding.editReply.text.toString().trim()
             if (text.isNotEmpty()) {
                 val reply = Reply(
-                    username = "User", // use 'username' to match Reply.kt
+                    username = "User",
                     message = text,
                     timestamp = Timestamp.now()
                 )

@@ -1,23 +1,26 @@
 package com.comacomltd.laughatthenews.ui.view
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.comacomltd.laughatthenews.databinding.FragmentNewsFeedBinding
 import com.comacomltd.laughatthenews.model.News
 import com.comacomltd.laughatthenews.ui.adapter.NewsAdapter
+import com.comacomltd.laughatthenews.viewmodel.AdsViewModel
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import android.util.Log
 
 class NewsFeedFragment : Fragment() {
 
     private var _binding: FragmentNewsFeedBinding? = null
     private val binding get() = _binding!!
 
+    private val adsViewModel: AdsViewModel by viewModels()
     private lateinit var newsAdapter: NewsAdapter
     private val db = FirebaseFirestore.getInstance()
 
@@ -32,13 +35,18 @@ class NewsFeedFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         setupRecyclerView()
         fetchNews()
     }
 
     private fun setupRecyclerView() {
-        newsAdapter = NewsAdapter()
+        newsAdapter = NewsAdapter(
+            onLikeClicked = {},
+            onReplyClicked = {},
+            onEmojiClicked = {},
+            adsViewModel = adsViewModel
+        )
+
         binding.newsRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = newsAdapter
@@ -60,7 +68,6 @@ class NewsFeedFragment : Fragment() {
                     newsList.add(news)
                 }
 
-                // Update RecyclerView dynamically
                 newsAdapter.submitList(newsList)
             }
     }

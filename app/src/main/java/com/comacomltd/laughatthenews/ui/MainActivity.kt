@@ -19,6 +19,10 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.activity.viewModels
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.android.gms.ads.LoadAdError
 import pl.droidsonroids.gif.GifDrawable
 import java.io.IOException
 
@@ -31,29 +35,39 @@ class MainActivity : AppCompatActivity() {
     private val adsViewModel: AdsViewModel by viewModels()
     private val replyListeners = mutableMapOf<String, ListenerRegistration>()
 
+    private var interstitialAd: InterstitialAd? = null
+    private var userActionCount = 0
+    private val INTERSTITIAL_TRIGGER = 3
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupGif()
+        setupRecyclerView()
+        setupSwipeRefresh()
+        fetchNewsRealtime()
+
+        adsViewModel.loadBanner()
+        loadInterstitialAd()
+    }
+
+    private fun setupGif() {
         try {
             val gifDrawable = GifDrawable(resources.openRawResource(R.raw.laughing_animation))
             binding.gifImageView.setImageDrawable(gifDrawable)
         } catch (e: IOException) {
             e.printStackTrace()
         }
-
-        setupRecyclerView()
-        setupSwipeRefresh()
-        fetchNewsRealtime()
-        adsViewModel.loadBanner()
     }
 
     private fun setupRecyclerView() {
         newsAdapter = NewsAdapter(
             onLikeClicked = { news -> handleLike(news) },
             onReplyClicked = { news -> showReplyDialog(news) },
-            onEmojiClicked = { news -> showEmojiDialog(news) }
+            onEmojiClicked = { news -> showEmojiDialog(news) },
+            adsViewModel = adsViewModel
         )
 
         binding.newsRecyclerView.apply {
@@ -64,7 +78,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupSwipeRefresh() {
         binding.swipeRefresh.setOnRefreshListener {
-            binding.gifImageView.visibility = android.view.View.VISIBLE
             fetchNewsRealtime()
         }
     }
@@ -87,19 +100,15 @@ class MainActivity : AppCompatActivity() {
                         val news = doc.toObject(News::class.java)
                         news?.copy(
                             id = doc.id,
-                            title = if (news.title.isEmpty()) "No Title" else news.title,
-                            content = if (news.content.isEmpty()) "No content available." else news.content,
-                            sourceName = if (news.sourceName.isEmpty()) "Unknown Source" else news.sourceName,
+                            title = news.title.ifEmpty { "No Title" },
+                            content = news.content.ifEmpty { "No content available." },
+                            sourceName = news.sourceName.ifEmpty { "Unknown Source" },
                             publishedAt = news.publishedAt ?: Timestamp.now()
                         )
                     }
 
-                    val sortedNews = newsList.sortedByDescending { it.publishedAt?.toDate() }
-                    newsAdapter.submitList(sortedNews)
-
-                    sortedNews.forEach {
-                        attachReplyListener(it.id)
-                    }
+                    newsAdapter.submitList(newsList)
+                    newsList.forEach { attachReplyListener(it.id) }
 
                     binding.gifImageView.visibility = android.view.View.GONE
                     binding.swipeRefresh.isRefreshing = false
@@ -132,6 +141,13 @@ class MainActivity : AppCompatActivity() {
         replyListeners[newsId] = listener
     }
 
+    private fun handleLike(news: News) {
+        db.collection("news").document(news.id)
+            .update("likeCount", FieldValue.increment(1))
+        Toast.makeText(this, "Liked: ${news.title}", Toast.LENGTH_SHORT).show()
+        handleUserAction()
+    }
+
     private fun showReplyDialog(news: News) {
         val dialog = ReplyDialog(this) { reply ->
             val username = SessionManager.getUserName() ?: "User"
@@ -145,18 +161,13 @@ class MainActivity : AppCompatActivity() {
                 .addOnSuccessListener {
                     newsRef.update("replyCount", FieldValue.increment(1))
                     Toast.makeText(this, "Reply sent!", Toast.LENGTH_SHORT).show()
+                    handleUserAction()
                 }
                 .addOnFailureListener {
                     Toast.makeText(this, "Failed to send reply.", Toast.LENGTH_SHORT).show()
                 }
         }
         dialog.show()
-    }
-
-    private fun handleLike(news: News) {
-        db.collection("news").document(news.id)
-            .update("likeCount", FieldValue.increment(1))
-        Toast.makeText(this, "Liked: ${news.title}", Toast.LENGTH_SHORT).show()
     }
 
     private fun showEmojiDialog(news: News) {
@@ -169,6 +180,7 @@ class MainActivity : AppCompatActivity() {
             newsRef.update("emojiCounts.$selectedEmoji", FieldValue.increment(1))
                 .addOnSuccessListener {
                     Toast.makeText(this, "Reacted with $selectedEmoji", Toast.LENGTH_SHORT).show()
+                    handleUserAction()
                 }
                 .addOnFailureListener {
                     Toast.makeText(this, "Failed to react", Toast.LENGTH_SHORT).show()
@@ -177,9 +189,51 @@ class MainActivity : AppCompatActivity() {
         builder.show()
     }
 
+    private fun handleUserAction() {
+        userActionCount++
+        if (userActionCount >= INTERSTITIAL_TRIGGER) {
+            showInterstitialAd()
+            userActionCount = 0
+        }
+    }
+
+    private fun loadInterstitialAd() {
+        val adRequest = AdRequest.Builder().build()
+        InterstitialAd.load(
+            this,
+            "ca-app-pub-3940256099942544/1033173712", // Test Interstitial ID
+            adRequest,
+            object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    interstitialAd = ad
+                }
+
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                    interstitialAd = null
+                }
+            }
+        )
+    }
+
+    private fun showInterstitialAd() {
+        interstitialAd?.show(this)
+        loadInterstitialAd()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         replyListeners.values.forEach { it.remove() }
         replyListeners.clear()
+        binding.bannerAdView.destroy()
+    }
+
+    override fun onPause() {
+        binding.bannerAdView.pause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.bannerAdView.resume()
     }
 }
