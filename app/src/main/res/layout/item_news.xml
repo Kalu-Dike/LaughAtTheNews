@@ -61,14 +61,21 @@
         android:layout_height="wrap_content"
         android:text="Controller Comment"
         android:textSize="16sp"
-        android:textStyle="italic"
-        android:textColor="@android:color/black"
-        android:padding="6dp"
-        android:background="@android:color/darker_gray"
+        android:textStyle="bold|italic"
+        android:textColor="@color/purple_700"
+        android:padding="12dp"
+        android:background="@color/yellow_200"
         android:visibility="gone"
-        android:layout_marginTop="6dp"/>
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="8dp"
+        android:lineSpacingExtra="2dp"
+        android:elevation="2dp"
+        android:shadowColor="@android:color/darker_gray"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="2"/>
 
-    <!-- Action Buttons: Like / Reply / Emoji -->
+    <!-- Action Buttons -->
     <LinearLayout
         android:id="@+id/actionButtons"
         android:layout_width="match_parent"
@@ -78,30 +85,61 @@
         android:gravity="start"
         android:weightSum="3">
 
-        <TextView
-            android:id="@+id/btnLike"
+        <!-- Like -->
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Like 👍"
-            android:padding="6dp"
-            android:gravity="center"
-            android:textColor="@color/purple_700"
-            android:textSize="14sp"
-            android:background="?attr/selectableItemBackground"/>
+            android:orientation="horizontal"
+            android:gravity="center">
 
-        <TextView
-            android:id="@+id/btnReply"
+            <TextView
+                android:id="@+id/btnLike"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Like 👍"
+                android:padding="6dp"
+                android:textColor="@color/purple_700"
+                android:textSize="14sp"
+                android:background="?attr/selectableItemBackground" />
+
+            <TextView
+                android:id="@+id/tvLikeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="0"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Reply -->
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Reply 💬"
-            android:padding="6dp"
-            android:gravity="center"
-            android:textColor="@color/purple_700"
-            android:textSize="14sp"
-            android:background="?attr/selectableItemBackground"/>
+            android:orientation="horizontal"
+            android:gravity="center">
 
+            <TextView
+                android:id="@+id/btnReply"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reply 💬"
+                android:padding="6dp"
+                android:textColor="@color/purple_700"
+                android:textSize="14sp"
+                android:background="?attr/selectableItemBackground" />
+
+            <TextView
+                android:id="@+id/tvReplyCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="0"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Emoji -->
         <TextView
             android:id="@+id/btnEmoji"
             android:layout_width="0dp"
@@ -115,6 +153,15 @@
             android:background="?attr/selectableItemBackground"/>
     </LinearLayout>
 
+    <!-- Emoji Container -->
+    <LinearLayout
+        android:id="@+id/emojiContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp"
+        android:gravity="start" />
+
     <!-- Replies Container -->
     <LinearLayout
         android:id="@+id/repliesContainer"
@@ -122,5 +169,4 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layout_marginTop="8dp"/>
-
 </LinearLayout>

@@ -33,4 +33,12 @@
         android:textSize="12sp"
         android:textColor="#888888"
         android:layout_marginTop="2dp"/>
+
+    <!-- Container for emoji animations -->
+    <LinearLayout
+        android:id="@+id/emojiContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp"/>
 </LinearLayout>

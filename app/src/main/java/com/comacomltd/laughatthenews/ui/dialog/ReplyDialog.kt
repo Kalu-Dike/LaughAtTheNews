@@ -18,7 +18,6 @@ class ReplyDialog(
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // ✅ Inflate the dialog layout with ViewBinding
         binding = DialogReplyBinding.inflate(LayoutInflater.from(context))
         setContentView(binding.root)
         setCancelable(true)
@@ -27,7 +26,7 @@ class ReplyDialog(
             val text = binding.editReply.text.toString().trim()
             if (text.isNotEmpty()) {
                 val reply = Reply(
-                    userName = "User", // match your data class
+                    username = "User", // use 'username' to match Reply.kt
                     message = text,
                     timestamp = Timestamp.now()
                 )
