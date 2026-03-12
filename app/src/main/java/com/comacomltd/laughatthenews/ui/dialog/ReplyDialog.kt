@@ -10,6 +10,7 @@ import com.google.firebase.Timestamp
 
 class ReplyDialog(
     context: Context,
+    private val parentReplyId: String,  // <- Controller comment ID
     private val onSendClicked: (Reply) -> Unit
 ) : Dialog(context) {
 
@@ -26,9 +27,12 @@ class ReplyDialog(
             val text = binding.editReply.text.toString().trim()
             if (text.isNotEmpty()) {
                 val reply = Reply(
+                    id = "", // Firestore will generate ID
                     username = "User",
                     message = text,
-                    timestamp = Timestamp.now()
+                    timestamp = Timestamp.now(),
+                    parentReplyId = parentReplyId,  // <- attach to controller comment
+                    isController = false
                 )
                 onSendClicked(reply)
                 dismiss()

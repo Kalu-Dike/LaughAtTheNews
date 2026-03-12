@@ -9,6 +9,18 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- New color for Controller comment highlight -->
-    <color name="yellow_200">#FFF59D</color> <!-- Light yellow for controller comments -->
+    <!-- Added gray for news source/date text -->
+    <color name="gray">#808080</color>
+
+    <!-- Controller highlight -->
+    <color name="yellow_200">#FFF59D</color>
+
+    <!-- Reply depth backgrounds -->
+    <color name="reply_level_0">#FFFFFFFF</color> <!-- Top-level reply -->
+    <color name="reply_level_1">#FFF1F1F1</color> <!-- First nested reply -->
+    <color name="reply_level_2">#FFEDEDED</color> <!-- Second nested reply -->
+    <color name="reply_level_3">#FFE0E0E0</color> <!-- Third nested reply -->
+
+    <!-- Vertical thread line color -->
+    <color name="thread_line">#FF6200EE</color>
 </resources>

@@ -1,159 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/newsItemContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="12dp"
+    android:background="@color/white">
 
-    <!-- News Image -->
-    <ImageView
-        android:id="@+id/ivNewsImage"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:scaleType="centerCrop"
-        android:contentDescription="@string/news_image"
-        android:layout_marginBottom="8dp" />
-
-    <!-- News Title -->
+    <!-- News title -->
     <TextView
-        android:id="@+id/newsTitle"
+        android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Title"
-        android:textSize="16sp"
+        android:text="News Title"
         android:textStyle="bold"
-        android:ellipsize="end"
-        android:maxLines="2" />
-
-    <!-- News Description -->
-    <TextView
-        android:id="@+id/newsDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Description"
-        android:textSize="14sp"
-        android:ellipsize="end"
-        android:maxLines="3"
-        android:layout_marginTop="4dp" />
-
-    <!-- News Source -->
-    <TextView
-        android:id="@+id/newsSource"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Source"
-        android:textSize="12sp"
-        android:layout_marginTop="4dp" />
-
-    <!-- News Date -->
-    <TextView
-        android:id="@+id/newsDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Date"
-        android:textSize="12sp"
-        android:layout_marginTop="2dp" />
-
-    <!-- Controller Comment Section -->
-    <TextView
-        android:id="@+id/controllerComment"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Controller Comment"
         android:textSize="16sp"
-        android:textStyle="bold|italic"
-        android:textColor="@color/purple_700"
-        android:padding="12dp"
-        android:background="@color/yellow_200"
-        android:visibility="gone"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="8dp"
-        android:lineSpacingExtra="2dp"
-        android:elevation="2dp"
-        android:shadowColor="@android:color/darker_gray"
-        android:shadowDx="1"
-        android:shadowDy="1"
-        android:shadowRadius="2"/>
+        android:layout_marginBottom="4dp"/>
 
-    <!-- Action Buttons -->
+    <!-- News description -->
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="News description goes here"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- News source and date -->
     <LinearLayout
-        android:id="@+id/actionButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvSource"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Source Name"
+            android:textSize="12sp"
+            android:textColor="@color/gray"
+            android:layout_marginEnd="16dp"/>
+
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="12 Mar 2026"
+            android:textSize="12sp"
+            android:textColor="@color/gray"/>
+    </LinearLayout>
+
+    <!-- Like and reply counts -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="6dp"
-        android:gravity="start"
-        android:weightSum="3">
+        android:layout_marginTop="6dp">
 
-        <!-- Like -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/btnLike"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Like 👍"
-                android:padding="6dp"
-                android:textColor="@color/purple_700"
-                android:textSize="14sp"
-                android:background="?attr/selectableItemBackground" />
-
-            <TextView
-                android:id="@+id/tvLikeCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="0"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-        <!-- Reply -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/btnReply"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Reply 💬"
-                android:padding="6dp"
-                android:textColor="@color/purple_700"
-                android:textSize="14sp"
-                android:background="?attr/selectableItemBackground" />
-
-            <TextView
-                android:id="@+id/tvReplyCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:text="0"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-        <!-- Emoji -->
         <TextView
-            android:id="@+id/btnEmoji"
-            android:layout_width="0dp"
+            android:id="@+id/tvLikeCount"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Emoji 😎"
-            android:padding="6dp"
-            android:gravity="center"
-            android:textColor="@color/purple_700"
-            android:textSize="14sp"
-            android:background="?attr/selectableItemBackground"/>
+            android:text="0 Likes"
+            android:layout_marginEnd="16dp"/>
+
+        <TextView
+            android:id="@+id/tvReplyCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 Replies"/>
     </LinearLayout>
 
-    <!-- Emoji Container -->
+    <!-- Action buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnLike"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Like"/>
+
+        <Button
+            android:id="@+id/btnReply"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reply"
+            android:layout_marginStart="8dp"/>
+
+        <Button
+            android:id="@+id/btnEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Emoji"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- Controller comment container -->
+    <LinearLayout
+        android:id="@+id/controllerCommentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/yellow_200"
+        android:padding="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:elevation="2dp">
+
+        <TextView
+            android:id="@+id/tvControllerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Controller"
+            android:textStyle="bold"
+            android:textColor="@color/purple_700" />
+
+        <TextView
+            android:id="@+id/tvControllerComment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Controller satire comment goes here"
+            android:paddingTop="4dp"
+            android:textStyle="italic" />
+
+        <LinearLayout
+            android:id="@+id/secondaryRepliesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp" />
+    </LinearLayout>
+
+    <!-- Replies container -->
+    <LinearLayout
+        android:id="@+id/repliesContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp" />
+
+    <!-- Emoji container -->
     <LinearLayout
         android:id="@+id/emojiContainer"
         android:layout_width="match_parent"
@@ -162,11 +152,10 @@
         android:layout_marginTop="4dp"
         android:gravity="start" />
 
-    <!-- Replies Container -->
-    <LinearLayout
-        android:id="@+id/repliesContainer"
+    <!-- Optional RecyclerView for user replies -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvUserReplies"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginTop="8dp"/>
+        android:nestedScrollingEnabled="false"/>
 </LinearLayout>
