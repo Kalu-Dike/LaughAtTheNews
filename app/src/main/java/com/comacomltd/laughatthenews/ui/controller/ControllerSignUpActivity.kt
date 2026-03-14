@@ -8,13 +8,11 @@ import androidx.appcompat.app.AppCompatActivity
 import com.comacomltd.laughatthenews.data.preferences.SessionManager
 import com.comacomltd.laughatthenews.databinding.ActivityControllerSignUpBinding
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 
 class ControllerSignUpActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityControllerSignUpBinding
     private val auth = FirebaseAuth.getInstance()
-    private val db = FirebaseFirestore.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,14 +22,16 @@ class ControllerSignUpActivity : AppCompatActivity() {
 
         SessionManager.init(this)
 
-        binding.signUpBtn.setOnClickListener { signUpController() }
+        binding.signUpBtn.setOnClickListener {
+            signUpController()
+        }
     }
 
     private fun signUpController() {
+
         val email = binding.emailInput.text.toString().trim()
         val password = binding.passwordInput.text.toString().trim()
 
-        // Basic validation
         if (email.isBlank() || password.isBlank()) {
             Toast.makeText(this, "Fill all fields", Toast.LENGTH_SHORT).show()
             return
@@ -47,52 +47,35 @@ class ControllerSignUpActivity : AppCompatActivity() {
             return
         }
 
-        // Create controller in Firebase Auth
-        auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                val uid = auth.currentUser?.uid ?: return@addOnCompleteListener
+        auth.createUserWithEmailAndPassword(email, password)
+            .addOnCompleteListener { task ->
 
-                val username = email.substringBefore("@") // optional username
-                val controllerData = hashMapOf(
-                    "uid" to uid,
-                    "email" to email,
-                    "role" to "controller",
-                    "username" to username
-                )
+                if (task.isSuccessful) {
 
-                db.collection("controllers").document(uid).set(controllerData)
-                    .addOnSuccessListener {
-                        // Send verification email
-                        auth.currentUser?.sendEmailVerification()
-                        Toast.makeText(
-                            this,
-                            "Controller registered. Verify email to sign in.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                    val user = auth.currentUser
 
-                        // ✅ Save session locally for reference (even before verification)
-                        SessionManager.saveUserSession(uid, username, true)
+                    user?.sendEmailVerification()
 
-                        // Navigate to sign-in screen
-                        Intent(this, ControllerSignInActivity::class.java).also {
-                            startActivity(it)
-                            finish()
-                        }
-                    }
-                    .addOnFailureListener { e ->
-                        Toast.makeText(
-                            this,
-                            "Failed to save controller: ${e.message}",
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-            } else {
-                Toast.makeText(
-                    this,
-                    task.exception?.message ?: "Sign-up failed",
-                    Toast.LENGTH_LONG
-                ).show()
+                    Toast.makeText(
+                        this,
+                        "Account created. Please verify email.",
+                        Toast.LENGTH_LONG
+                    ).show()
+
+                    startActivity(
+                        Intent(this, ControllerSignInActivity::class.java)
+                    )
+
+                    finish()
+
+                } else {
+
+                    Toast.makeText(
+                        this,
+                        task.exception?.message ?: "Sign-up failed",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
-        }
     }
 }

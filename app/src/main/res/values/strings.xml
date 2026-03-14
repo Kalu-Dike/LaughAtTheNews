@@ -6,6 +6,7 @@
     ============================== -->
     <string name="app_name">Laugh@TheNews</string>
     <string name="news_image">News Image</string>
+    <string name="news_image_desc">News Image</string>
 
     <!-- ==============================
          🌐 Common Labels

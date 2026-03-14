@@ -9,6 +9,7 @@
     android:layout_marginBottom="4dp"
     android:background="@drawable/reply_background">
 
+    <!-- Username -->
     <TextView
         android:id="@+id/tvUsername"
         android:layout_width="wrap_content"
@@ -18,6 +19,7 @@
         android:textColor="#333333"
         android:textSize="14sp" />
 
+    <!-- Reply Message -->
     <TextView
         android:id="@+id/tvMessage"
         android:layout_width="match_parent"
@@ -27,6 +29,7 @@
         android:textSize="14sp"
         android:layout_marginTop="2dp" />
 
+    <!-- Timestamp -->
     <TextView
         android:id="@+id/tvTimestamp"
         android:layout_width="wrap_content"
@@ -36,6 +39,7 @@
         android:textColor="#888888"
         android:layout_marginTop="2dp" />
 
+    <!-- Emoji Reactions -->
     <LinearLayout
         android:id="@+id/emojiContainer"
         android:layout_width="wrap_content"
@@ -43,6 +47,38 @@
         android:orientation="horizontal"
         android:layout_marginTop="4dp" />
 
+    <!-- Buttons for Like and Emoji -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp">
+
+        <Button
+            android:id="@+id/btnLike"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Like"
+            android:textSize="12sp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:backgroundTint="@color/purple_500"
+            android:textColor="@android:color/white" />
+
+        <Button
+            android:id="@+id/btnEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="👍"
+            android:textSize="12sp"
+            android:layout_marginStart="8dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:backgroundTint="@color/purple_500"
+            android:textColor="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Container for Threaded Replies -->
     <LinearLayout
         android:id="@+id/threadedRepliesContainer"
         android:layout_width="match_parent"

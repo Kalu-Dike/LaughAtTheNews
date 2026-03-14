@@ -1,0 +1,71 @@
+[debug] [2026-03-14T22:14:36.954Z] ----------------------------------------------------------------------
+[debug] [2026-03-14T22:14:36.964Z] Command:       C:\nvm4w\nodejs\node.exe C:\Users\toshiba\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js functions:shell
+[debug] [2026-03-14T22:14:36.965Z] CLI Version:   15.9.1
+[debug] [2026-03-14T22:14:36.965Z] Platform:      win32
+[debug] [2026-03-14T22:14:36.966Z] Node Version:  v20.20.1
+[debug] [2026-03-14T22:14:36.966Z] Time:          Sat Mar 14 2026 23:14:36 GMT+0100 (West Africa Time)
+[debug] [2026-03-14T22:14:36.966Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-03-14T22:14:39.586Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-03-14T22:14:39.587Z] > authorizing via signed-in user (laughatthenews@gmail.com)
+[debug] [2026-03-14T22:14:39.587Z] [iam] checking project laughatthenews-f7d23 for permissions ["firebase.projects.get"]
+[debug] [2026-03-14T22:14:39.589Z] Checked if tokens are valid: true, expires at: 1773529917488
+[debug] [2026-03-14T22:14:39.590Z] Checked if tokens are valid: true, expires at: 1773529917488
+[debug] [2026-03-14T22:14:39.592Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/laughatthenews-f7d23:testIamPermissions [none]
+[debug] [2026-03-14T22:14:39.592Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/laughatthenews-f7d23:testIamPermissions  x-goog-user-project=laughatthenews-f7d23
+[debug] [2026-03-14T22:14:39.592Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/laughatthenews-f7d23:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-03-14T22:14:41.343Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/laughatthenews-f7d23:testIamPermissions 200
+[debug] [2026-03-14T22:14:41.343Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/laughatthenews-f7d23:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2026-03-14T22:14:41.350Z] [functions] Functions Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-03-14T22:14:41.413Z] defaultcredentials: writing to file C:\Users\toshiba\AppData\Roaming\firebase\laughatthenews_gmail_com_application_default_credentials.json
+[debug] [2026-03-14T22:14:41.415Z] DEBUG: Setting GAC to C:\Users\toshiba\AppData\Roaming\firebase\laughatthenews_gmail_com_application_default_credentials.json
+[debug] [2026-03-14T22:14:41.416Z] Checked if tokens are valid: true, expires at: 1773529917488
+[debug] [2026-03-14T22:14:41.416Z] Checked if tokens are valid: true, expires at: 1773529917488
+[debug] [2026-03-14T22:14:41.417Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/laughatthenews-f7d23/adminSdkConfig [none]
+[debug] [2026-03-14T22:14:42.075Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/laughatthenews-f7d23/adminSdkConfig 200
+[debug] [2026-03-14T22:14:42.076Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/laughatthenews-f7d23/adminSdkConfig {"projectId":"laughatthenews-f7d23","storageBucket":"laughatthenews-f7d23.firebasestorage.app"}
+[debug] [2026-03-14T22:14:42.329Z] [functions] Watching "C:\Users\toshiba\AndroidStudioProjects\LaughTheNews2\functions" for Cloud Functions...
+[debug] [2026-03-14T22:14:42.337Z] Validating nodejs source
+[debug] [2026-03-14T22:14:44.384Z] > [functions] package.json contents: {
+  "name": "functions",
+  "description": "Cloud Functions for Firebase",
+  "type": "commonjs",
+  "scripts": {
+    "lint": "eslint .",
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.0.0",
+    "rss-parser": "^3.13.0",
+    "cheerio": "^1.0.0",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^8.15.0",
+    "eslint-config-google": "^0.14.0",
+    "firebase-functions-test": "^3.4.1"
+  },
+  "private": true
+}
+[debug] [2026-03-14T22:14:44.384Z] Building nodejs source
+[debug] [2026-03-14T22:14:44.385Z] Failed to find version of module node: reached end of search path C:\Users\toshiba\AndroidStudioProjects\LaughTheNews2\functions\node_modules
+[info] +  functions: Using node@20 from host. 
+[debug] [2026-03-14T22:14:44.391Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-03-14T22:14:44.401Z] Found firebase-functions binary at 'C:\Users\toshiba\AndroidStudioProjects\LaughTheNews2\functions\node_modules\.bin\firebase-functions'
+[info] Serving at port 8676
+
+[debug] [2026-03-14T22:14:45.917Z] Got response from /__/functions.yaml {"endpoints":{"scheduledNewsUpdate":{"availableMemoryMb":512,"timeoutSeconds":540,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","region":["us-central1"],"labels":{},"scheduleTrigger":{"schedule":"every 10 minutes","retryConfig":{}},"entryPoint":"scheduledNewsUpdate"},"evaluateTrending":{"availableMemoryMb":512,"timeoutSeconds":540,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","region":["us-central1"],"labels":{},"eventTrigger":{"eventType":"google.cloud.firestore.document.v1.updated","eventFilters":{"database":"(default)","namespace":"(default)"},"eventFilterPathPatterns":{"document":"newsClusters/{clusterId}"},"retry":false},"entryPoint":"evaluateTrending"}},"specVersion":"v1alpha1","requiredAPIs":[{"api":"cloudscheduler.googleapis.com","reason":"Needed for scheduled functions."}],"extensions":{}}
+[debug] [2026-03-14T22:14:50.015Z] [functions] Loaded functions definitions from source: scheduledNewsUpdate, evaluateTrending.
+[debug] [2026-03-14T22:14:50.016Z] [functions[us-central1-scheduledNewsUpdate]] function ignored because the pubsub emulator does not exist or is not running.
+[debug] [2026-03-14T22:14:50.017Z] [functions[us-central1-evaluateTrending]] function ignored because the firestore emulator does not exist or is not running.
+[info] i  functions: Loaded functions: scheduledNewsUpdate, evaluateTrending 
+[warn] !  functions: The following emulators are not running, calls to these services will affect production: firestore, database, pubsub, storage, eventarc, tasks 

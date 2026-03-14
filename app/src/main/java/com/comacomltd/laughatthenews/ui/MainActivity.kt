@@ -1,8 +1,11 @@
 package com.comacomltd.laughatthenews.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
+import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -12,10 +15,12 @@ import com.comacomltd.laughatthenews.model.News
 import com.comacomltd.laughatthenews.model.Reply
 import com.comacomltd.laughatthenews.ui.adapter.NewsAdapter
 import com.comacomltd.laughatthenews.ui.dialog.ReplyDialog
+import com.comacomltd.laughatthenews.ui.controller.ControllerSignInActivity
 import com.comacomltd.laughatthenews.viewmodel.AdsViewModel
 import com.comacomltd.laughatthenews.data.preferences.SessionManager
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.*
+import com.google.firebase.auth.FirebaseAuth
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.activity.viewModels
 import com.google.android.gms.ads.AdRequest
@@ -34,6 +39,8 @@ class MainActivity : AppCompatActivity() {
     private val adsViewModel: AdsViewModel by viewModels()
     private val replyListeners = mutableMapOf<String, ListenerRegistration>()
 
+    private lateinit var auth: FirebaseAuth
+
     private var lastVisibleDocument: DocumentSnapshot? = null
     private var isLoading = false
     private val PAGE_SIZE = 10
@@ -44,8 +51,18 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        auth = FirebaseAuth.getInstance()
+
+        val currentUser = auth.currentUser
+        if (currentUser == null) {
+            startActivity(Intent(this, ControllerSignInActivity::class.java))
+            finish()
+            return
+        }
 
         setupGif()
         setupRecyclerView()
@@ -56,15 +73,49 @@ class MainActivity : AppCompatActivity() {
         loadInterstitialAd()
     }
 
+    // CREATE MENU
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.main_menu, menu)
+        return true
+    }
+
+    // HANDLE MENU CLICK
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+
+        return when (item.itemId) {
+
+            R.id.action_logout -> {
+
+                FirebaseAuth.getInstance().signOut()
+
+                Toast.makeText(
+                    this,
+                    "Logged out successfully",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                startActivity(
+                    Intent(this, ControllerSignInActivity::class.java)
+                )
+
+                finish()
+
+                true
+            }
+
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
     private fun setupGif() {
         try {
-            val gifDrawable = GifDrawable(resources.openRawResource(R.raw.laughing_animation))
+            val gifDrawable =
+                GifDrawable(resources.openRawResource(R.raw.laughing_animation))
             binding.gifImageView.setImageDrawable(gifDrawable)
         } catch (e: IOException) {
             e.printStackTrace()
         }
     }
-
     private fun setupRecyclerView() {
 
         val layoutManager = LinearLayoutManager(this)
@@ -81,16 +132,23 @@ class MainActivity : AppCompatActivity() {
             adapter = newsAdapter
         }
 
-        binding.newsRecyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+        binding.newsRecyclerView.addOnScrollListener(object :
+            RecyclerView.OnScrollListener() {
 
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-
+            override fun onScrolled(
+                recyclerView: RecyclerView,
+                dx: Int,
+                dy: Int
+            ) {
                 super.onScrolled(recyclerView, dx, dy)
 
                 val totalItemCount = layoutManager.itemCount
-                val lastVisibleItem = layoutManager.findLastVisibleItemPosition()
+                val lastVisibleItem =
+                    layoutManager.findLastVisibleItemPosition()
 
-                if (!isLoading && lastVisibleItem >= totalItemCount - 3) {
+                if (!isLoading &&
+                    lastVisibleItem >= totalItemCount - 3
+                ) {
                     fetchNewsPage()
                 }
             }
@@ -98,9 +156,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupSwipeRefresh() {
-
         binding.swipeRefresh.setOnRefreshListener {
-
             lastVisibleDocument = null
             newsAdapter.submitList(emptyList())
             removeAllReplyListeners()
@@ -108,9 +164,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** PAGINATED NEWS LOADING **/
     private fun fetchNewsPage() {
-
         if (isLoading) return
 
         isLoading = true
@@ -127,84 +181,74 @@ class MainActivity : AppCompatActivity() {
 
                 if (!snapshot.isEmpty) {
 
-                    lastVisibleDocument = snapshot.documents.last()
+                    lastVisibleDocument =
+                        snapshot.documents.last()
 
                     val newsList = snapshot.documents.mapNotNull { doc ->
+                        val news =
+                            doc.toObject(News::class.java)
 
-                        val news = doc.toObject(News::class.java)
-
-                        news?.copy(
-                            id = doc.id,
-                            title = news.title.ifEmpty { "No Title" },
-                            content = news.content.ifEmpty { "No content available." },
-                            sourceName = news.sourceName.ifEmpty { "Unknown Source" },
-                            publishedAt = news.publishedAt ?: Timestamp.now()
-                        )
+                        news?.copy(id = doc.id)
                     }
 
-                    val updatedList = newsAdapter.currentList.toMutableList()
+                    val updatedList =
+                        newsAdapter.currentList.toMutableList()
+
                     updatedList.addAll(newsList)
 
                     newsAdapter.submitList(updatedList)
 
-                    newsList.forEach { attachReplyListener(it.id) }
+                    newsList.forEach {
+                        attachReplyListener(it.id)
+                    }
                 }
 
-                binding.gifImageView.visibility = android.view.View.GONE
+                binding.gifImageView.visibility =
+                    android.view.View.GONE
                 binding.swipeRefresh.isRefreshing = false
                 isLoading = false
             }
-
-            .addOnFailureListener { error ->
-
-                Log.e("Firestore", "Pagination fetch failed", error)
-
-                binding.gifImageView.visibility = android.view.View.GONE
+            .addOnFailureListener {
+                binding.gifImageView.visibility =
+                    android.view.View.GONE
                 binding.swipeRefresh.isRefreshing = false
                 isLoading = false
             }
     }
 
-    /** REPLY LISTENERS WITH DEPTH **/
     private fun attachReplyListener(newsId: String) {
-
         replyListeners[newsId]?.remove()
 
-        val listener = db.collection("news").document(newsId)
+        val listener = db.collection("news")
+            .document(newsId)
             .collection("replies")
-            .orderBy("timestamp")
             .addSnapshotListener { snapshots, error ->
 
                 if (error != null || snapshots == null) return@addSnapshotListener
 
-                val allReplies = snapshots.documents.mapNotNull {
-                    Reply.fromSnapshot(it)
-                }
+                val replies =
+                    snapshots.documents.mapNotNull {
+                        Reply.fromSnapshot(it)
+                    }
 
-                val controllerReply = allReplies.find { it.isControllerParent }
-
-                val threadedReplies = mutableListOf<Reply>()
-
-                controllerReply?.let {
-                    it.depth = 0
-                    it.replies = buildReplyTree(it, allReplies, 1)
-                    threadedReplies.add(it)
-                }
-
-                val position = newsAdapter.currentList.indexOfFirst { it.id == newsId }
+                val position =
+                    newsAdapter.currentList.indexOfFirst {
+                        it.id == newsId
+                    }
 
                 if (position != -1) {
 
-                    val news = newsAdapter.currentList[position]
+                    val news =
+                        newsAdapter.currentList[position]
 
-                    val updatedNews = news.copy(
-                        replies = threadedReplies
-                    )
+                    val updatedNews =
+                        news.copy(replies = replies)
 
                     newsAdapter.submitList(
-                        newsAdapter.currentList.toMutableList().apply {
-                            set(position, updatedNews)
-                        }
+                        newsAdapter.currentList.toMutableList()
+                            .apply {
+                                set(position, updatedNews)
+                            }
                     )
                 }
             }
@@ -212,67 +256,36 @@ class MainActivity : AppCompatActivity() {
         replyListeners[newsId] = listener
     }
 
-    private fun buildReplyTree(parent: Reply, allReplies: List<Reply>, currentDepth: Int = 1): MutableList<Reply> {
-
-        val children = allReplies
-            .filter { it.parentReplyId == parent.id }
-            .sortedBy { it.timestamp } // oldest first
-            .toMutableList()
-
-        children.forEach {
-            it.depth = currentDepth
-            it.replies = buildReplyTree(it, allReplies, currentDepth + 1)
-        }
-
-        return children
-    }
-
     private fun removeAllReplyListeners() {
-
         replyListeners.values.forEach { it.remove() }
         replyListeners.clear()
     }
 
-    /** USER INTERACTIONS **/
-
     private fun handleLike(news: News) {
-
-        db.collection("news").document(news.id)
+        db.collection("news")
+            .document(news.id)
             .update("likeCount", FieldValue.increment(1))
-
-        Toast.makeText(this, "Liked: ${news.title}", Toast.LENGTH_SHORT).show()
 
         handleUserAction()
     }
 
     private fun showReplyDialog(news: News) {
-
         val dialog = ReplyDialog(this, "") { reply ->
+            val username =
+                SessionManager.getUserName() ?: "User"
 
-            val username = SessionManager.getUserName() ?: "User"
+            val replyWithTimestamp =
+                reply.copy(
+                    username = username,
+                    timestamp = Timestamp.now()
+                )
 
-            val replyWithTimestamp = reply.copy(
-                username = username,
-                timestamp = Timestamp.now(),
-                parentReplyId = reply.parentReplyId
-            )
-
-            val newsRef = db.collection("news").document(news.id)
-
-            newsRef.collection("replies")
+            db.collection("news")
+                .document(news.id)
+                .collection("replies")
                 .add(replyWithTimestamp)
-                .addOnSuccessListener {
 
-                    newsRef.update("replyCount", FieldValue.increment(1))
-
-                    Toast.makeText(this, "Reply sent!", Toast.LENGTH_SHORT).show()
-
-                    handleUserAction()
-                }
-                .addOnFailureListener {
-
-                    Toast.makeText(this, "Failed to send reply.", Toast.LENGTH_SHORT).show()
-                }
+            handleUserAction()
         }
 
         dialog.show()
@@ -282,74 +295,49 @@ class MainActivity : AppCompatActivity() {
 
         val emojis = listOf("😂", "😍", "👍", "😮", "😢")
 
-        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-
-        builder.setTitle("React with emoji")
+        val builder =
+            androidx.appcompat.app.AlertDialog.Builder(this)
 
         builder.setItems(emojis.toTypedArray()) { _, which ->
 
-            val selectedEmoji = emojis[which]
+            val selected = emojis[which]
 
-            val newsRef = db.collection("news").document(news.id)
+            db.collection("news")
+                .document(news.id)
+                .update(
+                    "emojiCounts.$selected",
+                    FieldValue.increment(1)
+                )
 
-            newsRef.update(
-                "emojiCounts.$selectedEmoji",
-                FieldValue.increment(1)
-            )
-                .addOnSuccessListener {
-
-                    Toast.makeText(
-                        this,
-                        "Reacted with $selectedEmoji",
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                    handleUserAction()
-                }
-                .addOnFailureListener {
-
-                    Toast.makeText(
-                        this,
-                        "Failed to react",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+            handleUserAction()
         }
 
         builder.show()
     }
 
-    /** ADS **/
-
     private fun handleUserAction() {
-
         userActionCount++
 
         if (userActionCount >= INTERSTITIAL_TRIGGER) {
-
             showInterstitialAd()
             userActionCount = 0
         }
     }
 
     private fun loadInterstitialAd() {
-
         val adRequest = AdRequest.Builder().build()
 
         InterstitialAd.load(
             this,
             "ca-app-pub-3940256099942544/1033173712",
             adRequest,
-
             object : InterstitialAdLoadCallback() {
 
                 override fun onAdLoaded(ad: InterstitialAd) {
-
                     interstitialAd = ad
                 }
 
-                override fun onAdFailedToLoad(adError: LoadAdError) {
-
+                override fun onAdFailedToLoad(error: LoadAdError) {
                     interstitialAd = null
                 }
             }
@@ -357,31 +345,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showInterstitialAd() {
-
         interstitialAd?.show(this)
         loadInterstitialAd()
     }
 
     override fun onDestroy() {
-
         super.onDestroy()
-
         removeAllReplyListeners()
-
-        binding.bannerAdView.destroy()
-    }
-
-    override fun onPause() {
-
-        binding.bannerAdView.pause()
-
-        super.onPause()
-    }
-
-    override fun onResume() {
-
-        super.onResume()
-
-        binding.bannerAdView.resume()
     }
 }

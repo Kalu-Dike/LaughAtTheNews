@@ -1,32 +1,35 @@
 package com.comacomltd.laughatthenews.ui.controller
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.comacomltd.laughatthenews.data.preferences.SessionManager
 import com.comacomltd.laughatthenews.databinding.ActivityControllerSignInBinding
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 
 class ControllerSignInActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityControllerSignInBinding
-    private val auth = FirebaseAuth.getInstance()
-    private val db = FirebaseFirestore.getInstance()
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Initialize ViewBinding
         binding = ActivityControllerSignInBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         SessionManager.init(this)
 
-        binding.signInBtn.setOnClickListener { signInController() }
+        auth = FirebaseAuth.getInstance()
+
+        binding.signInBtn.setOnClickListener {
+            signInController()
+        }
     }
 
     private fun signInController() {
+
         val email = binding.emailInput.text.toString().trim()
         val password = binding.passwordInput.text.toString().trim()
 
@@ -35,33 +38,79 @@ class ControllerSignInActivity : AppCompatActivity() {
             return
         }
 
-        auth.signInWithEmailAndPassword(email, password).addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                val user = auth.currentUser
-                if (user != null && user.isEmailVerified) {
-                    val uid = user.uid
-                    // Fetch controller document from Firestore
-                    db.collection("controllers").document(uid).get()
-                        .addOnSuccessListener { doc ->
-                            if (doc.exists()) {
-                                val username = doc.getString("username") ?: ""
-                                // ✅ Corrected session save
-                                SessionManager.saveUserSession(uid, username, true)
-                                Toast.makeText(this, "Controller login successful", Toast.LENGTH_SHORT).show()
-                                finish() // Back to main or news feed
-                            } else {
-                                Toast.makeText(this, "Not a registered controller", Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                        .addOnFailureListener { e ->
-                            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
-                        }
-                } else {
-                    Toast.makeText(this, "Verify your email first", Toast.LENGTH_SHORT).show()
+        auth.signInWithEmailAndPassword(email, password)
+            .addOnCompleteListener { task ->
+
+                if (!task.isSuccessful) {
+                    Toast.makeText(
+                        this,
+                        task.exception?.message ?: "Sign-in failed",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    return@addOnCompleteListener
                 }
-            } else {
-                Toast.makeText(this, task.exception?.message ?: "Sign-in failed", Toast.LENGTH_LONG).show()
+
+                val user = auth.currentUser
+
+                if (user == null) {
+                    auth.signOut()
+                    return@addOnCompleteListener
+                }
+
+                if (!user.isEmailVerified) {
+                    Toast.makeText(
+                        this,
+                        "Verify your email first",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    auth.signOut()
+                    return@addOnCompleteListener
+                }
+
+                // 🔥 FORCE TOKEN REFRESH
+                user.getIdToken(true)
+                    .addOnSuccessListener { result ->
+
+                        val role = result.claims["role"]
+
+                        if (role == "controller") {
+
+                            // Success ✅
+                            SessionManager.saveUserSession(
+                                user.uid,
+                                user.email ?: "",
+                                true
+                            )
+
+                            Toast.makeText(
+                                this,
+                                "Controller login successful",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                            finish()
+
+                        } else {
+
+                            auth.signOut()
+
+                            Toast.makeText(
+                                this,
+                                "Not authorized as controller",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                    .addOnFailureListener {
+
+                        auth.signOut()
+
+                        Toast.makeText(
+                            this,
+                            "Role verification failed",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
             }
-        }
     }
 }

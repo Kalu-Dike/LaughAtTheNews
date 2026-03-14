@@ -1,5 +1,6 @@
 package com.comacomltd.laughatthenews.ui.adapter
 
+import android.content.Intent
 import android.graphics.Typeface
 import android.view.LayoutInflater
 import android.view.View
@@ -14,6 +15,7 @@ import com.comacomltd.laughatthenews.databinding.ItemNativeAdBinding
 import com.comacomltd.laughatthenews.databinding.ItemReplyBinding
 import com.comacomltd.laughatthenews.model.News
 import com.comacomltd.laughatthenews.model.Reply
+import com.comacomltd.laughatthenews.ui.NewsDetailActivity
 import com.comacomltd.laughatthenews.viewmodel.AdsViewModel
 import com.google.android.gms.ads.nativead.NativeAd
 import java.text.SimpleDateFormat
@@ -100,6 +102,13 @@ class NewsAdapter(
             binding.btnLike.setOnClickListener { onLikeClicked(news) }
             binding.btnReply.setOnClickListener { onReplyClicked(news) }
             binding.btnEmoji.setOnClickListener { onEmojiClicked(news) }
+
+            // --- NewsDetailActivity launch ---
+            binding.root.setOnClickListener {
+                val intent = Intent(binding.root.context, NewsDetailActivity::class.java)
+                intent.putExtra("newsItem", news)
+                binding.root.context.startActivity(intent)
+            }
         }
 
         private fun createReplyView(reply: Reply, topReply: Reply?): View {
