@@ -1,15 +1,40 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+ # ==============================
+ # Android Studio
+ # ==============================
+
+ *.iml
+ .gradle
+ /local.properties
+ /.idea/caches
+ /.idea/libraries
+ /.idea/modules.xml
+ /.idea/workspace.xml
+ /.idea/navEditor.xml
+ /.idea/assetWizardSettings.xml
+ .DS_Store
+ /build
+ /captures
+ .externalNativeBuild
+ .cxx
+ local.properties
+
+ # ==============================
+ # Node.js / Firebase Functions
+ # ==============================
+
+ # Dependencies
+ node_modules/
+ functions/node_modules/
+
+ # Firebase local files
+ functions/.firebase/
+ .firebase/
+
+ # Logs
+ npm-debug.log*
+ yarn-error.log*
+
+ # Environment files (if ever added)
+ .env
+ .env.local
+ .env.*.local
