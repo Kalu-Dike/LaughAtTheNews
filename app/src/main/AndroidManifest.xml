@@ -38,6 +38,18 @@
             android:exported="true"
             android:theme="@style/Theme.LaughTheNews" />
 
+        <!-- News Detail Activity -->
+        <activity
+            android:name=".ui.NewsDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.LaughTheNews" />
+
+        <!-- Controller Sign-In Activity -->
+        <activity
+            android:name=".ui.controller.ControllerSignInActivity"
+            android:exported="true"
+            android:theme="@style/Theme.LaughTheNews" />
+
         <!-- AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
