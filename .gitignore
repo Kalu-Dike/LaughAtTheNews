@@ -3,20 +3,39 @@
  # ==============================
 
  *.iml
- .gradle
+ .gradle/
+ local.properties
  /local.properties
+
  /.idea/caches
  /.idea/libraries
  /.idea/modules.xml
  /.idea/workspace.xml
  /.idea/navEditor.xml
  /.idea/assetWizardSettings.xml
+
  .DS_Store
- /build
+ Thumbs.db
+
  /captures
  .externalNativeBuild
  .cxx
- local.properties
+
+ # ==============================
+ # Android Build (VERY IMPORTANT)
+ # ==============================
+
+ /build/
+ app/build/
+ */build/
+
+ # APK / App Bundles
+ *.apk
+ *.ap_
+ *.aab
+
+ # Logs
+ *.log
 
  # ==============================
  # Node.js / Firebase Functions
@@ -34,7 +53,7 @@
  npm-debug.log*
  yarn-error.log*
 
- # Environment files (if ever added)
+ # Environment files
  .env
  .env.local
  .env.*.local
